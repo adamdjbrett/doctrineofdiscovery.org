@@ -114,3 +114,8 @@ permanent = true
 from = "^/assets/built/GLC04093_0\\.4228d2fb518b87d8\\.jpg/?$"
 to = "/assets/images/GLC04093_0.jpg"
 permanent = true
+
+[[redirects]]
+from = "^/admin(/(index[.]html)?)?$"
+to = "https://app.pagescms.org/github/adamdjbrett/doctrineofdiscovery.org/master"
+permanent = true

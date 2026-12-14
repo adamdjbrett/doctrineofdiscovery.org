@@ -25,6 +25,12 @@ check_url() {
 
 verify() {
   check_url 'https://doctrineofdiscovery.org/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/doctrineofdiscovery.org/master' || return 1
+  check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/doctrineofdiscovery.org/master' || return 1
+  check_url "$site/oai?verb=Identify" '200 ' || return 1
+  grep -Fq '<Identify>' "$work/body" || return 1
+  curl -fsS --max-time 15 --data 'verb=Identify' https://doctrineofdiscovery.org/oai -o "$work/body" || return 1
+  grep -Fq '<Identify>' "$work/body" || return 1
   check_url "$site/" '200 ' || return 1
   grep -Fq "$site" "$work/body" || { echo "Production URL missing from homepage"; return 1; }
   check_url "$site/xmit-release.txt" '200 ' || return 1

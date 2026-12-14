@@ -48,6 +48,8 @@ jobs:
           grep -Fq "$SITE_URL" _site/index.html
           rm -f _site/{CNAME,_headers,_redirects}
           test -s _site/404.html
+          # The old host keeps its editor during migration. Only Pages CMS is served on xmit.
+          rm -rf -- _site/admin
           cp .github/xmit.toml _site/xmit.toml
           python3 -c 'import tomllib; tomllib.load(open("_site/xmit.toml", "rb"))'
           test -s _site/oai/records.json

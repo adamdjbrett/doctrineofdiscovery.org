@@ -1,0 +1,346 @@
+---
+media:
+  input: src/assets/images
+  output: "/assets/images"
+content:
+- name: blog
+  label: Blog
+  type: collection
+  path: src/_posts
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: date
+    label: Publish Date
+    type: date
+    options:
+      time: true
+  - name: last_modified_at
+    label: Modified Date Override
+    type: date
+    options:
+      time: true
+    description: Leave empty to use Git history.
+  - name: excerpt
+    label: Excerpt
+    type: text
+  - name: image
+    label: Header Image
+    type: image
+  - name: categories
+    label: Categories
+    type: string
+    list: true
+  - name: tags
+    label: Tags
+    type: string
+    list: true
+  - name: sidebar
+    label: Sidebar
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: image-alt
+      label: Image ALT
+      type: string
+    - name: text
+      label: Text
+      type: string
+    - name: nav
+      label: Nav
+      type: string
+  - name: toc
+    label: Toc
+    type: boolean
+  - name: toc_label
+    label: Toc Label
+    type: string
+  - name: toc_icon
+    label: Toc Icon
+    type: string
+  - name: body
+    label: Body
+    type: rich-text
+    options:
+      preserve:
+      - start: "{{"
+        end: "}}"
+      - start: "{%"
+        end: "%}"
+  filename: "{year}-{month}-{day}-{primary}.md"
+  large: true
+- name: page
+  label: Page
+  type: collection
+  path: src/_pages
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: excerpt
+    label: Excerpt
+    type: text
+  - name: date
+    label: Publish Date
+    type: date
+    options:
+      time: true
+  - name: last_modified_at
+    label: Modified Date Override
+    type: date
+    options:
+      time: true
+    description: Leave empty to use Git history.
+  - name: image
+    label: Header Image
+    type: image
+  - name: permalink
+    label: Permalink
+    type: string
+  - name: body
+    label: Body
+    type: rich-text
+    options:
+      preserve:
+      - start: "{{"
+        end: "}}"
+      - start: "{%"
+        end: "%}"
+  filename: "{primary}.md"
+  subfolders: false
+- name: categories
+  label: Categories
+  type: collection
+  path: src/_pages/categories
+  fields:
+  - name: layout
+    label: Layout
+    type: string
+    hidden: true
+    default: category
+  - name: title
+    label: Title
+    type: string
+  - name: taxonomy
+    label: Taxonomy
+    type: string
+  - name: date
+    label: Publish Date
+    type: date
+    options:
+      time: true
+  - name: author_profile
+    label: Author Profile
+    type: boolean
+  - name: suggestedcitiation
+    label: Suggested Citiation
+    type: boolean
+  - name: permalink
+    label: Permalink
+    type: string
+  - name: body
+    label: Body
+    type: rich-text
+    options:
+      preserve:
+      - start: "{{"
+        end: "}}"
+      - start: "{%"
+        end: "%}"
+  filename: "{primary}.md"
+- name: navigation
+  label: Navigation Settup
+  type: file
+  path: src/_data/navigation.yml
+  fields:
+  - name: main
+    label: Main
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: url
+      label: URL Link
+      type: string
+  - name: next-steps
+    label: Next Steps
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: url
+      label: URL Link
+      type: string
+    - name: children
+      label: Children
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: url
+        label: URL Link
+        type: string
+  format: yaml
+- name: snippets
+  label: Snippets Settup
+  type: file
+  path: src/_data/snippets.yml
+  fields:
+  - name: footer
+    label: Footer
+    type: object
+    fields:
+    - name: license
+      label: License
+      type: rich-text
+      options:
+        preserve:
+        - start: "{{"
+          end: "}}"
+        - start: "{%"
+          end: "%}"
+    - name: financial
+      label: Financial
+      type: rich-text
+      options:
+        preserve:
+        - start: "{{"
+          end: "}}"
+        - start: "{%"
+          end: "%}"
+  - name: donation-alert
+    label: Donation Alert
+    type: object
+    fields:
+    - name: h2
+      label: H2
+      type: string
+    - name: text
+      label: Text
+      type: rich-text
+      options:
+        preserve:
+        - start: "{{"
+          end: "}}"
+        - start: "{%"
+          end: "%}"
+  - name: suggested-citation
+    label: Suggested Citation
+    type: string
+  - name: title-open-quote
+    label: Title Open Quote
+    type: string
+  - name: title-close-quote
+    label: Title Close Quote
+    type: string
+  - name: translator
+    label: Translator
+    type: string
+  - name: journal-title
+    label: Journal Title
+    type: string
+  format: yaml
+- name: conf
+  label: Configuration Menu
+  type: file
+  path: src/_config.yml
+  fields:
+  - name: locale
+    label: Locale
+    type: string
+  - name: title
+    label: Title
+    type: string
+  - name: email
+    label: Email
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: url
+    label: Site URL
+    type: string
+  - name: twitter_username
+    label: Twitter Username
+    type: string
+  - name: teaser
+    label: Teaser
+    type: image
+  - name: logo
+    label: Logo
+    type: image
+  - name: paginate
+    label: Pagination
+    type: number
+  - name: author
+    label: Author
+    type: object
+    fields:
+    - name: name
+      label: Author Name
+      type: string
+    - name: avatar
+      label: Avatar
+      type: string
+    - name: bio
+      label: Bio
+      type: text
+    - name: links
+      label: Links
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Label
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: url
+        label: URL Link
+        type: string
+  - name: image
+    label: Image
+    type: object
+    fields:
+    - name: path
+      label: Path Image
+      type: image
+    - name: width
+      label: width
+      type: number
+    - name: alt
+      label: Image Alt
+      type: text
+  - name: footer
+    label: Footers
+    type: object
+    fields:
+    - name: links
+      label: Links
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Label
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: url
+        label: URL Link
+        type: string
+  format: yaml

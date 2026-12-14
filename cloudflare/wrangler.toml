@@ -3,5 +3,6 @@ main = "oai.js"
 compatibility_date = "2026-06-01"
 workers_dev = false
 routes = [
+  { pattern = "doctrineofdiscovery.org/oai*", zone_name = "doctrineofdiscovery.org" },
   { pattern = "www.doctrineofdiscovery.org/oai*", zone_name = "doctrineofdiscovery.org" }
 ]
