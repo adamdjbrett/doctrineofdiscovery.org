@@ -1,0 +1,116 @@
+404 = "404.html"
+
+[[headers]]
+on = "^/"
+name = "X-Content-Type-Options"
+value = "nosniff"
+
+[[headers]]
+on = "^/assets/built/"
+name = "Cache-Control"
+value = "public, max-age=31536000, immutable"
+
+[[redirects]]
+from = "^/category/([^/]+)/?$"
+to = "/categories#$1"
+permanent = true
+
+[[redirects]]
+from = "^/subscribe/?$"
+to = "https://podcast.doctrineofdiscovery.org/subscribe/"
+permanent = true
+
+[[redirects]]
+from = "^/land/?$"
+to = "https://podcast.doctrineofdiscovery.org/land/"
+permanent = true
+
+[[redirects]]
+from = "^/tagged/?$"
+to = "/tags/"
+permanent = true
+
+[[redirects]]
+from = "^/blog/domination/?$"
+to = "/blog/domination/domination-translator-series-introduction/"
+permanent = true
+
+[[redirects]]
+from = "^/dum\\-Diversas/?$"
+to = "/dum-diversas/"
+permanent = true
+
+[[redirects]]
+from = "^/blog/Law/commentary\\-on\\-mcgirt/?$"
+to = "/blog/law/commentary-on-mcgirt/"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/home\\-hero\\.0f909d2e733578f0\\.webp/?$"
+to = "/assets/images/optimized/home-hero.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/GLC04093_0\\.94ee743eea1b3c93\\.jpg/?$"
+to = "/assets/images/GLC04093_0.jpg"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/book\\-1659717_1280\\.38341822a067a844\\.jpg/?$"
+to = "/assets/images/book-1659717_1280.jpg"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/papal\\-bulls\\.40d9ff9919d80d57\\.webp/?$"
+to = "/assets/images/optimized/papal-bulls.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/law\\.77652b2646a8076d\\.webp/?$"
+to = "/assets/images/optimized/law.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/repudiations\\.b57fe8756a123c2c\\.webp/?$"
+to = "/assets/images/optimized/repudiations.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/fontawesome\\.1b9a32ca8bbccb74\\.svg/?$"
+to = "/assets/icons/fontawesome.svg"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/law\\.fc41e96c3e7c24ce\\.webp/?$"
+to = "/assets/images/optimized/law.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/papal\\-bulls\\.6f1a2add5cf1bbef\\.webp/?$"
+to = "/assets/images/optimized/papal-bulls.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/repudiations\\.f66025a3ff21b2fa\\.webp/?$"
+to = "/assets/images/optimized/repudiations.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/site\\-logo\\.0768bbb53d16630b\\.webp/?$"
+to = "/assets/images/optimized/site-logo.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/site\\-logo\\.0e0b7cca6c34ea69\\.webp/?$"
+to = "/assets/images/optimized/site-logo.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/site\\-logo\\.e47cea7e0a2d25bf\\.webp/?$"
+to = "/assets/images/optimized/site-logo.webp"
+permanent = true
+
+[[redirects]]
+from = "^/assets/built/GLC04093_0\\.4228d2fb518b87d8\\.jpg/?$"
+to = "/assets/images/GLC04093_0.jpg"
+permanent = true

@@ -1,0 +1,87 @@
+name: Deploy to xmit
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Verify public routing without uploading
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-xmit
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master' && !inputs.verify_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SITE_URL: https://www.doctrineofdiscovery.org
+      XMIT_TEAM: ${{ vars.XMIT_TEAM }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Build production site
+        env:
+          URL: ${{ env.SITE_URL }}
+          ELEVENTY_ENV: production
+        run: npm run build
+      - name: Prepare and verify upload
+        run: |
+          test -s _site/index.html
+          printf '%s\n' "$GITHUB_SHA" > _site/xmit-release.txt
+          grep -Fq "$SITE_URL" _site/index.html
+          rm -f _site/{CNAME,_headers,_redirects}
+          test -s _site/404.html
+          cp .github/xmit.toml _site/xmit.toml
+          python3 -c 'import tomllib; tomllib.load(open("_site/xmit.toml", "rb"))'
+          test -s _site/oai/records.json
+      - name: Deploy verified output
+        env:
+          XMIT_KEY: ${{ secrets.XMIT_KEY }}
+        run: |
+          if [[ -z "$XMIT_TEAM" ]]; then
+            echo "::notice::Build only. Set XMIT_TEAM and XMIT_KEY to enable deployment."
+            exit 0
+          fi
+          [[ "$XMIT_TEAM" =~ ^[0-9]+$ ]] || { echo "::error::Invalid XMIT_TEAM"; exit 1; }
+          test -n "$XMIT_KEY" || { echo "::error::Missing XMIT_KEY secret"; exit 1; }
+          target="${SITE_URL#https://}@$XMIT_TEAM"
+          for attempt in 1 2 3; do
+            if timeout --kill-after=10s 8m npx --yes @xmit.co/xmit@0.5.2-0 "$target" _site; then
+              echo "Uploaded $SITE_URL to xmit" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if (( attempt < 3 )); then sleep $((attempt * 15)); fi
+          done
+          echo "::error::Deployment failed after three attempts"
+          exit 1
+
+  verify:
+    name: Verify live site
+    needs: deploy
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/master' &&
+      (inputs.verify_only || (needs.deploy.result == 'success' && vars.XMIT_TEAM != '' && vars.XMIT_STAGING != 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash .github/check-live.sh

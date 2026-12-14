@@ -1,4 +1,7 @@
 # Doctrine of Discovery
+
+[![Deploy to xmit](https://github.com/adamdjbrett/doctrineofdiscovery.org/actions/workflows/xmit-deploy.yml/badge.svg?branch=master)](https://github.com/adamdjbrett/doctrineofdiscovery.org/actions/workflows/xmit-deploy.yml)
+
 [![Netlify Status](https://api.netlify.com/api/v1/badges/f4991e96-a11b-4dab-8f6c-6575ef141b7d/deploy-status)](https://app.netlify.com/sites/doctrineofdiscovery/deploys)
 [![11ty](https://img.shields.io/badge/built_with-11ty-blue)](https://11ty.dev/)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/adamdjbrett/doctrineofdiscovery.org)
@@ -314,3 +317,5 @@ Please see [Minimal Mistakes Jekyll Theme by Michael Rose for the most up to dat
 
 ## Acknowledgments
 Thank you to all who have contributed to the project. For more please see [humans.txt](humans.txt)
+
+Thanks to [xmit.co](https://xmit.co) for hosting.

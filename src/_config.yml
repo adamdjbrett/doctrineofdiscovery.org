@@ -12,7 +12,7 @@ email: contact@doctrineofdiscovery.org
 description: >- # this means to ignore newlines until "baseurl:"
   "The Doctrine of Discovery originate with 15th century Papal Bulls that were issued by the Roman Catholic Church and implemented by European, sanctioning the brutal conquest and colonization of non-Christians who were deemed enemies of Christ."
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://doctrineofdiscovery.org" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://www.doctrineofdiscovery.org" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: indigenousVI
 #github_username: username
 # Theme
@@ -138,7 +138,7 @@ donation_alerts: true
 standard_site:
   enabled: true
   name: "Doctrine of Discovery Project"
-  url: "https://doctrineofdiscovery.org"
+  url: "https://www.doctrineofdiscovery.org"
   description: "The Doctrine of Discovery Project advances public education, research, and advocacy to challenge domination, dispossession, and the legacy of Christian Discovery in law, religion, and society."
   did: ""
   publication_at_uri: ""

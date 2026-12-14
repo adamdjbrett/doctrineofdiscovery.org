@@ -198,7 +198,7 @@ test('dev serves permanent URL aliases locally and preserves queries and fragmen
   const folder=fs.mkdtempSync('/private/tmp/dod-redirects-');
   try {
     process.env.ELEVENTY_RUN_MODE='serve';
-    fs.writeFileSync(folder+'/_redirects','/old/ https://doctrineofdiscovery.org/review/new/#part 301!\n/away https://podcast.doctrineofdiscovery.org/subscribe/ 301\n');
+    fs.writeFileSync(folder+'/_redirects','/old/ https://www.doctrineofdiscovery.org/review/new/#part 301!\n/away https://podcast.doctrineofdiscovery.org/subscribe/ 301\n');
     const options=[];
     configure({directories:{output:folder},on(){},addPassthroughCopy(){},addWatchTarget(){},setServerOptions:value=>options.push(value)});
     const middleware=options.find(value=>value.middleware).middleware[0];
