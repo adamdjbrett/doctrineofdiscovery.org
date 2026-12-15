@@ -2,7 +2,6 @@
 
 [![Deploy to xmit](https://github.com/adamdjbrett/doctrineofdiscovery.org/actions/workflows/xmit-deploy.yml/badge.svg?branch=master)](https://github.com/adamdjbrett/doctrineofdiscovery.org/actions/workflows/xmit-deploy.yml)
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/f4991e96-a11b-4dab-8f6c-6575ef141b7d/deploy-status)](https://app.netlify.com/sites/doctrineofdiscovery/deploys)
 [![11ty](https://img.shields.io/badge/built_with-11ty-blue)](https://11ty.dev/)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/adamdjbrett/doctrineofdiscovery.org)
 ![GitHub last commit](https://img.shields.io/github/last-commit/adamdjbrett/doctrineofdiscovery.org)
@@ -16,8 +15,21 @@ I have become frustrated with how slow and limited in accessibility WordPress is
 ## Build and preview
 
 The site runs on **Eleventy 4.0.0-alpha.10** (the canary release, pinned exactly)
-and **Node 24**, with **Python 3** standard-library URL checks. It deploys to Netlify using
-`netlify.toml`; no Ruby, Jekyll, Sass, theme package, or jQuery is required.
+and **Node 24**, with **Python 3** standard-library URL checks. GitHub Actions publishes the site to [xmit](https://xmit.co/) on IVI team 296.
+Use [Pages CMS](https://app.pagescms.org/github/adamdjbrett/doctrineofdiscovery.org/master)
+or open /admin/ to edit content. Netlify files are retained for rollback.
+
+Cloudflare redirects the apex to www except for HTTP certificate validation and
+the two OAI endpoint paths. Both hostnames need the proxy enabled for the
+[OAI Worker](cloudflare/oai.js). The [route configuration](cloudflare/wrangler.toml)
+covers both. Changes to the Worker code or its dependencies need a separate
+Worker deployment. Catalog changes are published with the static site.
+
+Run `GITHUB_SHA=$(git rev-parse HEAD) bash .github/check-live.sh` from the
+repository for public checks. If Cloudflare challenges an Actions runner,
+the job warns and verifies content at the TLS origin. A blocked OAI request
+also triggers a Worker test with the deployed catalog. Check public routing
+independently when either warning appears.
 
 ```sh
 npm ci
@@ -32,10 +44,11 @@ npm run dev
 static assets are served directly, and CSS/JS edits reload without rebuilding pages.
 Content edits rebuild shared archives, search data, citations, and SEO metadata.
 Run `npm run build` to create the complete deployable `_site/` directory. The build
-cleans that output directory before generating pages and metadata. Netlify
-installs the locked npm dependencies, runs `npm run build`, and publishes
-`_site/`. Redirects and HTTP headers are maintained in `src/_redirects` and
-`src/_headers`. CMS access under `/admin/` and the Formspree contact form remain.
+cleans that output directory before generating pages and metadata. GitHub Actions
+installs the locked npm dependencies, runs the build and uploads `_site/`.
+Maintain xmit redirects and response headers in `.github/xmit.toml`.
+Keep the corresponding legacy rules in `src/_redirects` and `src/_headers`
+for Netlify rollback. The Formspree contact form remains available.
 
 Eleventy 4 uses native Chokidar 5 directory watching and YAML 4; the older
 dependency overrides and watcher adapter are no longer needed. CSS/JS live
@@ -229,12 +242,12 @@ Each post and content HTML page has adjacent `citation.ris`, `citation.csl.json`
 `.html` append `.citation.ris`, `.citation.csl.json`, or `.dc.xml` instead.
 Legacy `/assets/citations/` downloads remain available.
 
-`/oai?verb=Identify` exposes the OAI-PMH repository, both in local preview and
-on Netlify. It supports all six verbs, GET and form POST, the `oai_dc`
+`/oai?verb=Identify` exposes the OAI-PMH repository, in local preview and via
+the Cloudflare Worker in production. It supports all six verbs, GET and form POST, the `oai_dc`
 metadata format, and the `blog` set. Dates use UTC days from Git history;
 lists currently return all matching records in one response.
 
-IndexNow notifications run after successful **production Netlify deploys**.
+The older Netlify plugin sends IndexNow notifications only on Netlify. GitHub Actions does not send them.
 Local builds and deploy previews do not submit. The local build plugin
 compares the previous production `/indexnow.json` with the new manifest,
 then submits new, changed, and removed URLs after checking the deployed
