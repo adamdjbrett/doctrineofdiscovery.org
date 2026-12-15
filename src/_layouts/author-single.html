@@ -18,7 +18,7 @@ layout: default
 	{% include 'sidebar.html' %}
 
 	<div class="archive h-card">
-    <div hidden><a class="u-url" href="{{ page.url }}">{{ page.name }}</a>{% if page.avatar %}<a class="u-photo" href="{{ page.avatar }}"></a>{% endif %}{% if page.bio %}<span class="p-note">{{ page.bio | markdownify | strip_html }}</span>{% endif %}</div>
+    <div hidden><a class="u-url" href="{{ page.url | absolute_url }}">{{ page.name }}</a>{% if page.avatar %}<a class="u-photo" href="{{ page.avatar | absolute_url }}"></a>{% endif %}{% if page.bio %}<span class="p-note">{{ page.bio | markdownify | strip_html }}</span>{% endif %}</div>
 		{% unless page.header.overlay_color or page.header.overlay_image %}
 		<h1 id="page-title" class="page__title p-name">{{ page.name }}</h1>
 		{% endunless %}

@@ -21,3 +21,10 @@
 <div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}, {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://www.11ty.dev/" rel="nofollow">Eleventy</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>. Website developed by <a href="https://adamdjbrett.com" target="_blank" rel="noopener">Adam DJ Brett</a>.
 {{ site.data.snippets.footer.license | markdownify }}{{ site.data.snippets.footer.financial | markdownify }}
 </div>
+
+<div hidden class="h-card">
+  <a class="p-name u-url u-uid" href="{{ '/' | absolute_url }}">{{ site.title | escape }}</a>
+  <data class="u-photo" value="{{ site.logo | absolute_url }}"></data>
+  <data class="u-logo" value="{{ site.logo | absolute_url }}"></data>
+  <p class="p-note">{{ site.data.organization.description | escape }}</p>
+</div>

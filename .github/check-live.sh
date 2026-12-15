@@ -3,7 +3,7 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.doctrineofdiscovery.org
+site=https://doctrineofdiscovery.org
 
 # Cloudflare sometimes challenges Actions runners. Keep public redirect
 # assertions mandatory. For challenged content, verify the TLS origin separately.
@@ -12,11 +12,11 @@ check_url() {
   local url=$1 expected=$2 actual status
   if actual=$(curl -sS -D "$work/headers" --connect-timeout 5 --max-time 10 -o "$work/body" \
     -w '%{http_code} %{redirect_url}' "$url"); then
-    if [[ "$actual" == '403 ' && "$url" == "$site/"* && "${GITHUB_ACTIONS:-}" == true ]] &&
+    if [[ "$actual" == '403 ' && "${GITHUB_ACTIONS:-}" == true ]] &&
        grep -iq '^cf-ray:' "$work/headers"; then
       used_origin=true
       echo "::warning::Cloudflare returned 403 for $url on this runner. Checking xmit directly. Verify public access separately."
-      actual=$(curl -sS --connect-to "www.doctrineofdiscovery.org:443:296.xmit.co:443" \
+      actual=$(curl -sS --connect-to "::296.xmit.co:" \
         --connect-timeout 5 --max-time 10 -o "$work/body" -w '%{http_code} %{redirect_url}' "$url") || return 1
     fi
     if [[ "$actual" != "$expected" ]]; then
@@ -37,7 +37,7 @@ check_oai() {
   local code
   local fallback=false
   local url
-  for url in "$site/oai?verb=Identify" 'https://doctrineofdiscovery.org/oai'; do
+  for url in "$site/oai?verb=Identify" "$site/oai"; do
     local args=("--connect-timeout" "5")
     if [[ "$url" == */oai ]]; then args+=(--data 'verb=Identify'); fi
     code=$(curl -sS --max-time 20 -D "$work/headers" -o "$work/body" -w '%{http_code}' "${args[@]}" "$url") || return 1
@@ -56,7 +56,8 @@ check_oai() {
 }
 
 verify() {
-  check_url 'https://doctrineofdiscovery.org/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  # xmit redirects www to the apex with the path kept and the query string dropped.
+  check_url 'https://www.doctrineofdiscovery.org/about/' "301 $site/about/" || return 1
   check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/doctrineofdiscovery.org/master' || return 1
   check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/doctrineofdiscovery.org/master' || return 1
   check_oai || return 1

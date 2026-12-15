@@ -19,10 +19,13 @@ and **Node 24**, with **Python 3** standard-library URL checks. GitHub Actions p
 Use [Pages CMS](https://app.pagescms.org/github/adamdjbrett/doctrineofdiscovery.org/master)
 or open /admin/ to edit content. Netlify files are retained for rollback.
 
-Cloudflare redirects the apex to www except for HTTP certificate validation and
-the two OAI endpoint paths. Both hostnames need the proxy enabled for the
-[OAI Worker](cloudflare/oai.js). The [route configuration](cloudflare/wrangler.toml)
-covers both. Changes to the Worker code or its dependencies need a separate
+The canonical address is the apex, `https://doctrineofdiscovery.org`. xmit
+redirects `www` to it, keeping the path and dropping any query string. Do not
+add an apex-to-www redirect in Cloudflare; the two would loop. The apex needs
+the Cloudflare proxy enabled for the [OAI Worker](cloudflare/oai.js). The
+[route configuration](cloudflare/wrangler.toml) also covers `www`, so OAI
+requests to the old hostname keep their query string while `www` stays proxied.
+Changes to the Worker code or its dependencies need a separate
 Worker deployment. Catalog changes are published with the static site.
 
 Run `GITHUB_SHA=$(git rev-parse HEAD) bash .github/check-live.sh` from the

@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      SITE_URL: https://www.doctrineofdiscovery.org
+      SITE_URL: https://doctrineofdiscovery.org
       XMIT_TEAM: ${{ vars.XMIT_TEAM }}
     steps:
       - uses: actions/checkout@v7

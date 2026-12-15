@@ -6,7 +6,7 @@ import worker from '../cloudflare/oai.js';
 
 const raw = readFileSync(process.argv[2], 'utf8');
 const catalog = JSON.parse(raw);
-const origin = 'https://www.doctrineofdiscovery.org';
+const origin = 'https://doctrineofdiscovery.org';
 assert.equal(catalog.baseURL, origin + '/oai');
 assert.ok(catalog.records.length > 0);
 const originalFetch = globalThis.fetch;
@@ -18,7 +18,7 @@ try {
   const get = await worker.fetch(new Request(origin + '/oai?verb=Identify'));
   assert.equal(get.status, 200);
   assert.ok((await get.text()).includes('<baseURL>' + catalog.baseURL + '</baseURL>'));
-  const post = await worker.fetch(new Request('https://doctrineofdiscovery.org/oai', {
+  const post = await worker.fetch(new Request(origin + '/oai', {
     method: 'POST',
     body: new URLSearchParams({ verb: 'ListIdentifiers', metadataPrefix: 'oai_dc' }),
   }));
