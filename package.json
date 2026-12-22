@@ -15,7 +15,7 @@
     "indexnow": "node scripts/indexnow.js"
   },
   "devDependencies": {
-    "@11ty/eleventy": "4.0.0-alpha.10",
+    "@11ty/eleventy": "4.0.0-alpha.13",
     "js-yaml": "^4.1.0",
     "liquidjs": "^10.21.0",
     "luxon": "^3.7.2",
