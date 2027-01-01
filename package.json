@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "4.0.0-alpha.13",
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.3.3",
     "liquidjs": "^10.21.0",
     "luxon": "^3.7.2",
     "markdown-it": "^14.3.3",
